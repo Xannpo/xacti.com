@@ -15,20 +15,22 @@
         $username = $_POST['username'];
         $password =$_POST['password'];
 
-        $hash_password = password_hash("sha256", PASSWORD_DEFAULT);
+        $hash_password = password_hash($password, PASSWORD_DEFAULT);
         
 
         try{
-            $sql = "INSERT INTO users (username, password) VALUES
-            ('$username','$hash_password')";
+            //prepare statement untuk cegah SQL injection
+            $stmt = $db->prepare("INSTER INTO users (username, password) VALUES (?, ?");
+            $stmt->bind_param("ss", $username, $hash_password);
 
-            if($db->query($sql)){
+            if($stmt->execute()){
                 $notif = "register berhasil";
             }else {
                 $notif = "register gagal";
             }
-        }catch(mysqli_sql_exception){
-            $notif = "username sudah digunakan";
+        }catch(mysqli_sql_exception $e){
+            //$notif = "username sudah digunakan";
+            echo $e->getMessage();
         }  
         $db->close(); 
     }
