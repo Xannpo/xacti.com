@@ -20,7 +20,7 @@
 
         try{
             //prepare statement untuk cegah SQL injection
-            $stmt = $db->prepare("INSTER INTO users (username, password) VALUES (?, ?");
+            $stmt = $db->prepare("INSERT INTO users (username, password) VALUES (?, ?)");
             $stmt->bind_param("ss", $username, $hash_password);
 
             if($stmt->execute()){

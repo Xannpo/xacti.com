@@ -5,7 +5,7 @@
 
     $notifLogin = "";
 
-    if(isset($_SESSION["isLogin"])) {
+    if(isset($_SESSION["isLogin"]) && $_SESSION["isLogin"] === true) {
         header("location: dashboard.php");
         exit;
     }

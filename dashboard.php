@@ -1,10 +1,18 @@
 <?php 
+
+    //cek apakah user sudah login
+    if(!isset($_SESSION["isLogin"]) && $_SESSION["IsLogin"] !== true) {
+        header("location: login.php");
+        exit;
+    }
+
     session_start();
     if(isset($_POST['logout'])) {
         session_unset();
         session_destroy();
 
-        header('location: index.php');
+        header('location: login.php');
+        exit;
     }
 
 ?>

@@ -1,6 +1,23 @@
-<header>
-        <h3>Belajar PHP n Database</h3>
-        <a href="index.php">Home</a>
-        <a href="login.php">Login</a>
-        <a href="register.php">Register</a>
-</header>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Belajar</title>
+    <!-- Hubungkan ke file CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h2>MyProject</h2>
+        <nav>
+            <a href="index.php">Home</a>
+            <?php if (isset($_SESSION["isLogin"])): ?>
+                <a href="dashboard.php">Dashboard</a>
+            <?php else: ?>
+                <a href="login.php">Login</a>
+                <a href="register.php">Register</a>
+            <?php endif; ?>
+        </nav>
+    </header>
+    <main>
