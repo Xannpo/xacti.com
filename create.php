@@ -41,9 +41,11 @@
             $nama = $_POST['nama'];
             $password = $_POST['password'];
 
+            $hash_password = password_hash($password, PASSWORD_DEFAULT);
+
             //prepare stmt untuk sql injection
             $stmt = $db->prepare("INSERT INTO users (username, password) VALUES (?, ?)");
-            $stmt->bind_param("ss", $nama, $password);
+            $stmt->bind_param("ss", $nama, $hash_password);
 
             if($stmt->execute()) {
                 echo "Data berhasil ditambah";
