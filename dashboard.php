@@ -65,6 +65,8 @@
                         if ($result->num_rows > 0) {
                             while ($row = $result->fetch_assoc()) {
                                 $id = (int)$row["id"];
+                                $username_row = htmlspecialchars($row["username"], ENT_QUOTES, 'UTF-8');
+
                                 echo "<tr>";
                                 echo "<td>" . $no++ . "</td>";
                                 echo "<td>" . $username_row . "</td>";
